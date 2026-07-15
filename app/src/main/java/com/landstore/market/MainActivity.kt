@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.landstore.market.adapter.AppListAdapter
 import com.landstore.market.model.AppInfo
 import com.landstore.market.network.ApiClient
+import com.landstore.market.util.AppInstallStatus
+import com.landstore.market.util.InstallButtonController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,7 +46,11 @@ class MainActivity : AppCompatActivity() {
 
         val recycler = findViewById<RecyclerView>(R.id.recyclerApps)
         recycler.layoutManager = LinearLayoutManager(this)
-        adapter = AppListAdapter(emptyList()) { app -> openDetail(app) }
+        adapter = AppListAdapter(
+            emptyList(),
+            onClick = { app -> openDetail(app) },
+            onInstallClick = { app, holder -> handleQuickInstall(app, holder) }
+        )
         recycler.adapter = adapter
 
         val searchField = findViewById<EditText>(R.id.editSearch)
@@ -107,6 +113,41 @@ class MainActivity : AppCompatActivity() {
             matchesQuery && matchesCategory && matchesVersion
         }
         adapter.submitList(filtered)
+    }
+
+    // Установка прямо из списка (как в Play Маркете): тянем версии приложения,
+    // берём самую новую совместимую с этим устройством и запускаем загрузку+установку.
+    private fun handleQuickInstall(app: AppInfo, holder: AppListAdapter.VH) {
+        val controller = InstallButtonController(
+            context = this,
+            button = holder.installButton,
+            progressBar = holder.progressBar,
+            isStillValid = { holder.boundAppId == app.id },
+            onOpen = { AppInstallStatus.launch(this, app.packageName) }
+        )
+
+        holder.installButton.isEnabled = false
+        holder.installButton.text = getString(R.string.preparing)
+
+        scope.launch {
+            try {
+                val versions = ApiClient.fetchVersions(app.id)
+                val best = AppInstallStatus.pickBestCompatible(versions)
+                if (holder.boundAppId != app.id) return@launch
+                if (best == null) {
+                    Toast.makeText(this@MainActivity, R.string.no_compatible_version, Toast.LENGTH_SHORT).show()
+                    holder.installButton.isEnabled = true
+                    holder.installButton.text = getString(R.string.install)
+                    return@launch
+                }
+                controller.startInstall(best.apkUrl)
+            } catch (e: Exception) {
+                if (holder.boundAppId != app.id) return@launch
+                Toast.makeText(this@MainActivity, "Не удалось получить версии", Toast.LENGTH_SHORT).show()
+                holder.installButton.isEnabled = true
+                holder.installButton.text = getString(R.string.install)
+            }
+        }
     }
 
     private fun openDetail(app: AppInfo) {

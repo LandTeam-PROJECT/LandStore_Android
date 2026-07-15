@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Палитра в духе Google Play Маркета образца 2021 года: белый фон,
+         фирменный зелёный акцент на кнопке "Установить", тёмно-серый текст. -->
+    <color name="ls_bg">#FFFFFF</color>
+    <color name="ls_surface_alt">#F1F3F4</color>
+    <color name="ls_surface_border">#E8EAED</color>
+    <color name="ls_primary">#01875F</color>
+    <color name="ls_primary_dark">#016A4B</color>
+    <color name="ls_primary_pressed">#01573D</color>
+    <color name="ls_text_primary">#202124</color>
+    <color name="ls_text_secondary">#5F6368</color>
+    <color name="ls_text_tertiary">#80868B</color>
+    <color name="ls_divider">#E8EAED</color>
+    <color name="ls_error">#D93025</color>
+    <color name="ls_white">#FFFFFF</color>
+</resources>

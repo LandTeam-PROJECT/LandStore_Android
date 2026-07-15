@@ -3,10 +3,22 @@
     <string name="app_name">LandStore</string>
     <string name="filter_all_categories">Все категории</string>
     <string name="filter_all_versions">Любая версия</string>
-    <string name="download">Скачать</string>
-    <string name="not_supported">Не поддерживается</string>
-    <string name="incompatible_version">Требуется SDK выше вашего (у вас API %1$d)</string>
+
+    <string name="install">Установить</string>
+    <string name="open">Открыть</string>
+    <string name="preparing">Подготовка…</string>
+    <string name="downloading">Загрузка…</string>
+    <string name="installing">Установка…</string>
+    <string name="not_supported">Недоступно</string>
+    <string name="percent_format">%1$d%%</string>
+    <string name="install_success">Приложение установлено</string>
+    <string name="need_unknown_sources">Разреши установку из этого источника и повтори попытку</string>
+    <string name="incompatible_version">Требуется Android новее вашего (у вас API %1$d)</string>
     <string name="versions_load_error">Не удалось загрузить список версий</string>
+    <string name="no_compatible_version">Нет версии, подходящей для вашего устройства</string>
+    <string name="about_app">О приложении</string>
+    <string name="all_versions">Все версии</string>
+    <string name="search_hint">Поиск приложений и игр</string>
 
     <string-array name="android_version_filters">
         <item>Любая версия</item>
