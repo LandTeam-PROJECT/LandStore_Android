@@ -1,7 +1,7 @@
-package com.olegmmg.appstore.network
+package com.landstore.market.network
 
-import com.olegmmg.appstore.model.AppInfo
-import com.olegmmg.appstore.model.AppVersion
+import com.landstore.market.model.AppInfo
+import com.landstore.market.model.AppVersion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -38,6 +38,11 @@ object ApiClient {
         val body = get("/api/search?q=${java.net.URLEncoder.encode(query, "UTF-8")}")
         val arr = JSONArray(body)
         return (0 until arr.length()).map { i -> parseApp(arr.getJSONObject(i)) }
+    }
+
+    suspend fun fetchAppDetail(appId: Int): AppInfo {
+        val body = get("/api/apps/$appId")
+        return parseApp(JSONObject(body))
     }
 
     suspend fun fetchVersions(appId: Int): List<AppVersion> {

@@ -1,4 +1,4 @@
-package com.olegmmg.appstore
+package com.landstore.market
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,9 +11,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.olegmmg.appstore.adapter.AppListAdapter
-import com.olegmmg.appstore.model.AppInfo
-import com.olegmmg.appstore.network.ApiClient
+import com.landstore.market.adapter.AppListAdapter
+import com.landstore.market.model.AppInfo
+import com.landstore.market.network.ApiClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

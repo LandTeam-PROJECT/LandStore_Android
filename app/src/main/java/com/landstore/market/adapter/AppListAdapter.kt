@@ -1,12 +1,14 @@
-package com.olegmmg.appstore.adapter
+package com.landstore.market.adapter
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.olegmmg.appstore.R
-import com.olegmmg.appstore.model.AppInfo
+import coil.load
+import com.landstore.market.R
+import com.landstore.market.model.AppInfo
 
 class AppListAdapter(
     private var items: List<AppInfo>,
@@ -14,6 +16,7 @@ class AppListAdapter(
 ) : RecyclerView.Adapter<AppListAdapter.VH>() {
 
     class VH(view: View) : RecyclerView.ViewHolder(view) {
+        val icon: ImageView = view.findViewById(R.id.imageAppIcon)
         val name: TextView = view.findViewById(R.id.textAppName)
         val meta: TextView = view.findViewById(R.id.textAppMeta)
     }
@@ -34,6 +37,16 @@ class AppListAdapter(
         holder.name.text = app.name
         holder.meta.text = "${app.category}  ·  v${app.latestVersion ?: "?"}  ·  Android ${app.minAndroidVersion}+"
         holder.itemView.setOnClickListener { onClick(app) }
+
+        if (app.iconUrl.isNotBlank()) {
+            holder.icon.load(app.iconUrl) {
+                placeholder(R.drawable.ic_launcher)
+                error(R.drawable.ic_launcher)
+                crossfade(true)
+            }
+        } else {
+            holder.icon.setImageResource(R.drawable.ic_launcher)
+        }
     }
 
     override fun getItemCount() = items.size

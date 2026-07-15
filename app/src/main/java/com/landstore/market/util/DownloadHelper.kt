@@ -1,4 +1,4 @@
-package com.olegmmg.appstore.util
+package com.landstore.market.util
 
 import android.app.DownloadManager
 import android.content.BroadcastReceiver

@@ -1,4 +1,4 @@
-package com.olegmmg.appstore.model
+package com.landstore.market.model
 
 data class AppInfo(
     val id: Int,

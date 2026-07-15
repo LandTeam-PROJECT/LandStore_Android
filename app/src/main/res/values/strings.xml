@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AppStore</string>
+    <string name="app_name">LandStore</string>
     <string name="filter_all_categories">Все категории</string>
     <string name="filter_all_versions">Любая версия</string>
+    <string name="download">Скачать</string>
+    <string name="not_supported">Не поддерживается</string>
+    <string name="incompatible_version">Требуется SDK выше вашего (у вас API %1$d)</string>
+    <string name="versions_load_error">Не удалось загрузить список версий</string>
 
     <string-array name="android_version_filters">
         <item>Любая версия</item>
